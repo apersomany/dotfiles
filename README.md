@@ -108,23 +108,3 @@ following on `waywarp1`:
 
 systemd-resolved handles host DNS. Restart `waywarp-zero-trust.service` after
 changing the device profile in the Cloudflare dashboard.
-
-## KakaoTalk through Wine
-
-Launch **KakaoTalk** from the application menu or run `kakaotalk`. The first
-launch downloads Kakao's official Windows installer into a dedicated 64-bit Wine
-prefix at `${XDG_DATA_HOME:-~/.local/share}/kakaotalk/wine`. Login and device
-verification are manual. Wine is unofficial, so calls, Korean input, and future
-updates may not work fully.
-
-```bash
-kakaotalk --install                            # install without launching
-kakaotalk --install /path/to/KakaoTalk_Setup.exe
-```
-
-The launcher uses XWayland, Kime, `ko_KR.UTF-8`, and Freesentation font
-substitutions. Wine's standalone tray window is disabled; tray icons still dock
-in a compatible host tray. Registry changes apply after KakaoTalk and its Wine
-session fully exit. The shared `~/.wine` prefix is untouched. Installers are
-cached in `${XDG_CACHE_HOME:-~/.cache}/kakaotalk`. The launcher and Wine are
-declarative; KakaoTalk itself installs and updates inside the prefix.

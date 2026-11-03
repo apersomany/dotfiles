@@ -16,7 +16,6 @@ in
 {
   imports = [
     ./theme.nix
-    ./kakaotalk.nix
     ./noctalia.nix
     ./sway.nix
   ];
