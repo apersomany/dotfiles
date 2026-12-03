@@ -1,8 +1,3 @@
-Host scg-workstation.home.arpa
-  User aperso
-  IdentityFile ~/.ssh/id_ed25519_scg
-  IdentitiesOnly yes
-
 Host *
   # Most remote hosts lack Alacritty's terminfo.
   SetEnv TERM=xterm-256color
