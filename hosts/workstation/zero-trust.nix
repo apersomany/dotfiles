@@ -38,6 +38,10 @@ in
     settings.Resolve.DNS = [ ];
   };
 
+  environment.etc."systemd/dns-delegate.d/youtube.dns-delegate".source =
+    ../../files/resolved/youtube.dns-delegate;
+  systemd.services.systemd-resolved.reloadTriggers = [ ../../files/resolved/youtube.dns-delegate ];
+
   # Otherwise NetworkManager pushes DHCP resolvers that bypass Gateway.
   networking.networkmanager.dns = lib.mkForce "none";
 }

@@ -1,0 +1,6 @@
+# Zero Trust hostname routes send these names to the router-jp Mesh node, but
+# Cloudflare rejects that route for traffic from this host's own Mesh node.
+# Resolving them outside Gateway sends YouTube media directly instead.
+[Delegate]
+DNS=8.8.8.8 8.8.4.4 2001:4860:4860::8888 2001:4860:4860::8844
+Domains=~googlevideo.com ~music.youtube.com ~youtubei.googleapis.com
