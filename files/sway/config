@@ -78,3 +78,7 @@ for_window [app_id="flameshot"] floating enable
 exec kime
 exec persway daemon -d stack_main -s 50 -k tiled
 include /etc/sway/config.d/*
+# NixOS stops the session with `swaymsg -t subscribe '["shutdown"]' && ...`,
+# but swaymsg exits 1 when sway quits, so graphical-session.target stays
+# active and the next login doesn't restart Noctalia.
+exec swaymsg -t subscribe '["shutdown"]'; systemctl --user stop sway-session.target
